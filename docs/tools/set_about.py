@@ -30,7 +30,7 @@ r = call(
     "https://api.github.com/repos/fsclass-n/nomadpick",
     {
         "description": "3개 여행사 특가를 Playwright RPA로 자동 수집·정제하고 취향 기반으로 추천하는 풀스택 웹 플랫폼",
-        "homepage": "https://nomadpick.onrender.com",
+        "homepage": "https://fsclass-n.github.io/nomadpick/",
     },
 )
 print("desc:", r["description"], "| homepage:", r["homepage"])
