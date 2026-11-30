@@ -54,7 +54,7 @@ JOURNAL = {
             "2. 백엔드: JWT 인증, 상품·추천·관심 상품·엑셀 다운로드·RPA 수신 등 20개 API 구현(FastAPI)":
                 "2. 백엔드: JWT 인증, 상품·추천·관심 상품·엑셀 다운로드·RPA 수신 등 20개 API 구현(FastAPI, TiDB 연동)",
             "3. RPA: 여행사 3곳 특가 수집기(Requests·BeautifulSoup4), 공공데이터(여행경보·환율) 수집, EC2 cron 등록":
-                "3. RPA: 여행사 3곳 특가 수집기(Playwright·BeautifulSoup4, selectors.json), 국토교통부 국내항공운항정보 수집, APScheduler 스케줄 등록(30분·07:00·21:30)",
+                "3. RPA: 여행사 3곳 특가 수집기(Playwright·BeautifulSoup4, selectors.json), 해외+국내 상품·상품 이미지 수집, 출발일 없는 국내 상품은 '상시 출발'(60일) 처리, 국토교통부 국내항공운항정보 수집, APScheduler 스케줄 등록(30분·07:00·21:30), Render(HTTP 수집기)·EC2(Playwright) 혼용·72시간 누적 수집",
             "5. 통합 연계: 수집 → 정제 → TiDB 적재 → 맞춤 추천 → 웹 표시 흐름 확인":
                 "5. 통합 연계: 수집 → 정제 → TiDB 적재 → 맞춤 추천 → 웹 표시 흐름 로컬 통합 테스트 완료(로컬도 TiDB 사용)",
             "노랑풍선 목록 페이지 수집 결과가 비어 있음(JavaScript 렌더링) - 서버 렌더링 기획전 페이지로 대상 변경하여 해결":
@@ -65,7 +65,7 @@ JOURNAL = {
     },
     "프로젝트_진행일지_4단계_배포.hwpx": {
         "paras": {
-            "1. 단위 테스트 52건, 통합 테스트 30건 수행(1차 성공 79건)": "1. 단위 테스트 76건(pytest, TiDB 테스트 DB), 통합 테스트 30건 수행(1차 성공 103건)",
+            "1. 단위 테스트 52건, 통합 테스트 30건 수행(1차 성공 79건)": "1. 단위·통합 테스트 90건(pytest, TiDB 테스트 DB) 수행, live 수집 검증(407건, 국내 67건·이미지 100%)",
             "2. 결함 3건 조치: 모두투어 가격 중복 파싱, 여행경보 국가명 매칭 실패, 모바일 필터 겹침":
                 "2. 결함 3건 조치: 노랑풍선 가격 중복 파싱, 국내선 항공편 매칭 실패, 모바일 필터 겹침",
             "4. Render(FastAPI·프런트엔드) + AWS EC2(수집기 cron) + TiDB Cloud 배포, GitHub Actions 자동 배포 구성":
@@ -211,7 +211,7 @@ DELIVERABLES = {
     },
     "03_구현_산출물.hwpx": {
         "paras": {
-            "여행사별 파서 3종, selectors.json, 2초 간격·재시도": ["Playwright 사람 같은 브라우저 + 여행사별 파서 3종, ", "selectors.json", ", 2초 간격·재시도"],
+            "여행사별 파서 3종, selectors.json, 2초 간격·재시도": ["Playwright 사람 같은 브라우저 + 여행사별 파서 3종, ", "selectors.json", ", 2초 간격·재시도, 해외+국내 기획전 자동 발견·상품 이미지 수집"],
             "외교부 여행경보·수출입은행 환율 수집, 국가 코드 매핑": "국토교통부 국내항공운항정보(공항·국내선 운항) 수집, 도시-공항 ID 매핑",
             "3단계 이상 국가 추천 제외, 경고 배지": "국내 상품 출발일 국내선 항공편·최저 운임 표시",
             "Plotly 30일 가격 추이, 여행경보 배지, 원문 링크": "Plotly 30일 가격 추이, 국내선 항공편 표, 원문 링크",
@@ -219,7 +219,7 @@ DELIVERABLES = {
             "목록이 JavaScript로 렌더링되어 HTML에 상품이 없음": "특가 목록이 JavaScript로 렌더링되고, 모두투어는 봇형 HTTP 요청 차단",
             "서버 렌더링되는 특가 기획전 페이지로 수집 대상 변경":
                 "Playwright로 일반 사용자 Chrome과 같은 조건(UA·로케일·자동화 흔적 제거·스크롤)으로 렌더링 후 수집, robots.txt RFC 9309 준수",
-            "• pytest 52건 작성, PR마다 GitHub Actions에서 자동 실행": "• pytest 76건 작성(TiDB 테스트 DB), PR마다 GitHub Actions에서 자동 실행",
+            "• pytest 52건 작성, PR마다 GitHub Actions에서 자동 실행": "• pytest 90건 작성(TiDB 테스트 DB), PR마다 GitHub Actions에서 자동 실행",
             "예의 있는 수집 요청 (travelfit-rpa/collector/http.py)": ["사람과 같은 브라우저 접근 (", "rpa/collector/browser.py", ")"],
         },
         "cells": {
