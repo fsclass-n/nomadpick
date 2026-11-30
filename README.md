@@ -18,8 +18,7 @@
   <img src="https://img.shields.io/badge/Netlify-Deployed-00C7B7?style=flat-square&logo=netlify&logoColor=white" alt="Netlify">
   <br>
   <a href="https://github.com/fsclass-n/nomadpick/actions/workflows/deploy.yml"><img src="https://github.com/fsclass-n/nomadpick/actions/workflows/deploy.yml/badge.svg" alt="CI/CD"></a>
-  <img src="https://img.shields.io/badge/tests-77%20passed-brightgreen?style=flat-square&logo=pytest&logoColor=white" alt="Tests">
-  <img src="https://img.shields.io/github/license/fsclass-n/nomadpick?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/tests-90%20passed-brightgreen?style=flat-square&logo=pytest&logoColor=white" alt="Tests">
   <img src="https://img.shields.io/github/issues/fsclass-n/nomadpick?style=flat-square" alt="Issues">
   <img src="https://img.shields.io/github/repo-size/fsclass-n/nomadpick?style=flat-square" alt="Repo Size">
   <img src="https://img.shields.io/github/last-commit/fsclass-n/nomadpick?style=flat-square" alt="Last Commit">
@@ -37,6 +36,17 @@
 |---|---|
 | 웹 서비스 (Render, API + Frontend) | https://nomadpick.onrender.com · Swagger `/docs` |
 | 프런트엔드 (Netlify, 정적 배포) | https://nomadpick.netlify.app |
+
+## 📦 Project Resources
+
+| 구분 | 자료 | 링크 |
+|---|---|---|
+| 🌐 서비스 | 실제 배포 서비스 | [Render](https://nomadpick.onrender.com) · [Netlify](https://nomadpick.netlify.app) |
+| 📖 소개 | 프로젝트 포트폴리오 | [GitHub Pages](https://fsclass-n.github.io/nomadpick/) |
+| 🎬 시연 | 발표 및 시연 영상 | [nomadpick_demo.mp4](docs/video/nomadpick_demo.mp4) |
+| 📊 발표 | 발표 자료 | [PPTX](docs/presentation/nomadpick.pptx) · [PDF](docs/pdf/프로젝트_발표자료.pdf) |
+| 📄 문서 | 진행일지 · 산출물 (PDF) | [진행일지 1~4단계](docs/pdf) · [산출물](docs/pdf/산출물) |
+| 💻 소스 | 소스코드 | [fsclass-n/nomadpick](https://github.com/fsclass-n/nomadpick) |
 
 ---
 
@@ -144,6 +154,7 @@ async with HumanBrowser() as browser:          # 브라우저·Playwright: __aex
         gc.collect()
 ```
 
+- **수집 엔진 혼용 (`RPA_ENGINE`)**: Render 무료 티어는 브라우저 없는 `http` 수집기(`rpa/collector/http_engine.py`)로 메모리를 지키고, EC2 는 `browser`(Playwright)로 전체 수집 — `RPA_ROLE=primary|fallback` 2중 스케줄로 누락 보완, 수집 데이터 **72시간 누적 보관**
 - **Async API** 로 대기 시간 동안 이벤트 루프를 점유하지 않고, 스케줄러 스레드·FastAPI BackgroundTasks 에서는 `asyncio.run` 래퍼로 호출
 - **예의 있는 수집**: robots.txt(RFC 9309) 준수, 요청 간 2초+, HTTP 오류 3회 재시도(2·4·8초), 공개된 사실 정보(상품명·가격·일정)만 저장
 - **Docker**: Microsoft 공식 `mcr.microsoft.com/playwright/python` 이미지, `MALLOC_ARENA_MAX=2`, 워커 1개, non-root 실행
@@ -186,7 +197,7 @@ score = cosine(user_vector, product_vector) × 60      # 지역 · 테마 · 기
 | **External API** | 국토교통부 국내항공운항정보(TAGO, data.go.kr) |
 | **Database** | TiDB Cloud (MySQL 8 호환) — 운영 `nomadpick` / 테스트 `nomadpick_test` 분리 |
 | **Infra / DevOps** | Docker(Microsoft Playwright image) · Render · Netlify · AWS EC2 + Caddy(HTTPS) · GitHub Actions(경로별 배포) |
-| **Test** | pytest 77건 (파서 · 정제 · 추천 · API 통합) |
+| **Test** | pytest 90건 (파서 · 정제 · 추천 · API 통합, TiDB 테스트 DB) |
 
 ---
 
@@ -205,6 +216,21 @@ score = cosine(user_vector, product_vector) × 60      # 지역 · 테마 · 기
 | Admin | `GET /admin/rpa-logs` · `GET /admin/reports` · `GET /admin/reports/{date}` · `POST /admin/rpa/run` | 관리자 |
 | RPA Ingest | `POST /rpa/products/bulk` · `PUT /rpa/flights` · `PUT /rpa/airports` · `POST /rpa/logs` · `POST /rpa/reports` | RPA 키 |
 | Health | `GET /health` | 공개 |
+
+---
+
+## 🗄 Database Design
+
+TiDB Cloud(MySQL 8 호환) — 운영 `nomadpick` / 테스트 `nomadpick_test` 분리, 10개 테이블.
+
+![ERD](docs/md/images/erd.png)
+
+| 테이블 | 역할 | 설계 포인트 |
+|---|---|---|
+| `users` · `preferences` · `favorites` | 회원·취향·관심 상품 | bcrypt 해시, 선호 벡터는 추천 피처로 직접 사용 |
+| `products` · `price_snapshots` | 상품·회차별 가격 | (여행사, 상품 코드, 출발일) 복합 키 upsert, 같은 코드는 최신 행만 노출(72시간 보관), 상시 출발 상품은 행을 이어 씀 |
+| `airports` · `flights` | 공항·국내선 운항 | 도시-공항 매핑으로 상품 출발일 항공편·최저 운임 연결 |
+| `rpa_logs` · `daily_reports` | 수집 로그·리포트 | 실행 성공률·파싱 실패율 KPI, 관리자 모니터링 |
 
 ---
 
@@ -244,8 +270,17 @@ copy .env.example .env                    # DATABASE_URL(TiDB), JWT_SECRET 등 �
 
 uvicorn backend.app.main:app --reload     # http://127.0.0.1:8000  (Swagger: /docs)
 python -m rpa.run all                     # 수집 → 공공데이터 → 리포트 1회 실행
-pytest                                    # TiDB nomadpick_test 로 77건 테스트
+pytest                                    # TiDB nomadpick_test 로 90건 테스트
 ```
+
+---
+
+## 🔭 Future Improvements
+
+- LLM 기반 추천 사유 자연어 생성(현재는 규칙 태그)
+- 관심 상품 가격 하락 시 이메일·알림 발송
+- 수집 대상 여행사·항공권 API 추가(해외선 운항)
+- 상품 이미지 자체 CDN 캐싱(여행사 CDN 차단 대비)
 
 ---
 

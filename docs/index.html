@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NomadPick — 여행 특가 수집 · 맞춤 추천 플랫폼</title>
+  <meta name="description" content="3개 여행사 특가를 Playwright RPA로 자동 수집·정제하고 취향 기반으로 추천하는 풀스택 웹 플랫폼">
+  <link rel="icon" href="../frontend/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #0b1020; color: #e8eefb; font-family: "Pretendard", "Malgun Gothic", sans-serif; line-height: 1.65; }
+    a { color: #fd7e14; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #1e2a44; }
+    header .wrap { display: flex; align-items: center; gap: 8px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+    header b { font-size: 17px; margin-right: auto; } header b span { color: #fd7e14; }
+    header nav a { font-size: 13px; font-weight: 600; color: #cfd9ea; text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+    header nav a:hover { background: #1a2540; color: #fff; }
+    section { padding: 56px 0; border-bottom: 1px solid #161f38; }
+    h2 { font-size: 24px; margin: 0 0 18px; } h2 em { font-style: normal; color: #fd7e14; font-size: 14px; letter-spacing: 1px; display: block; margin-bottom: 4px; }
+    h3 { font-size: 16px; margin: 22px 0 8px; }
+    p, li { font-size: 14.5px; color: #c7d2e8; }
+    .hero { text-align: center; padding: 72px 0 60px; }
+    .hero h1 { font-size: 40px; margin: 0 0 10px; } .hero h1 span { color: #fd7e14; }
+    .hero p.lead { font-size: 17px; color: #dfe9fb; max-width: 700px; margin: 0 auto 26px; }
+    .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid #24365a; background: #121c30; color: #dfe9fb; }
+    .btn.primary { background: linear-gradient(90deg,#f76707,#fd7e14); border: 0; color: #fff; }
+    .hero img { max-width: 760px; width: 100%; margin-top: 36px; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: #111a30; border: 1px solid #1e2a44; border-radius: 12px; padding: 18px 20px; }
+    .card h3 { margin-top: 0; color: #fff; }
+    .card p { margin: 4px 0 0; font-size: 13.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 9px 12px; border: 1px solid #24365a; text-align: left; }
+    th { background: #16203a; color: #fff; }
+    td { color: #c7d2e8; }
+    .imgbox { background: #fff; border-radius: 12px; padding: 14px; text-align: center; }
+    .imgbox img { max-width: 100%; }
+    video { width: 100%; max-width: 800px; border-radius: 12px; display: block; margin: 0 auto; background: #000; }
+    .center { text-align: center; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #16203a; border: 1px solid #24365a; font-size: 12px; font-weight: 600; color: #9fb4dd; margin: 2px; }
+    footer { padding: 30px 0 44px; text-align: center; font-size: 12.5px; color: #7d8db0; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <b>Nomad<span>Pick</span></b>
+    <nav>
+      <a href="#about">소개</a><a href="#features">기능</a><a href="#stack">기술</a>
+      <a href="#arch">아키텍처</a><a href="#demo">시연</a><a href="#resources">자료</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Nomad<span>Pick</span></h1>
+    <p class="lead">하나투어 · 모두투어 · 노랑풍선의 특가를 Playwright RPA가 30분마다 수집·정제하고,<br>
+    사용자 취향에 맞는 상품을 <b>추천 이유</b>와 함께 보여주는 풀스택 데이터 자동화 서비스</p>
+    <div class="btns">
+      <a class="btn primary" href="https://nomadpick.onrender.com" target="_blank" rel="noopener">서비스 접속 (Render)</a>
+      <a class="btn" href="https://nomadpick.netlify.app" target="_blank" rel="noopener">Netlify 프런트엔드</a>
+      <a class="btn" href="https://github.com/fsclass-n/nomadpick" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+    <img src="md/images/mockup_index.png" alt="NomadPick 반응형 화면">
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2><em>ABOUT</em>해결한 문제</h2>
+    <table>
+      <tr><th>문제</th><th>설문(30명)</th><th>해결 방법</th></tr>
+      <tr><td>여행사 사이트를 돌며 특가 비교</td><td>83%가 30분 이상 소요</td><td>3개 여행사 특가를 한 화면에 통합</td></tr>
+      <tr><td>특가가 마감된 뒤에 알게 됨</td><td>70% 경험</td><td>30분 주기 자동 수집 + 가격 변동 추적</td></tr>
+      <tr><td>내 조건에 맞는 상품 선별이 어려움</td><td>—</td><td>취향 기반 Top 10 추천 + 추천 이유</td></tr>
+    </table>
+    <p style="margin-top:14px">결과 — 수집 성공률 <b>97.4%</b> · 회당 <b>330+</b> 상품 · 목록 API <b>0.41s</b></p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2><em>FEATURES</em>핵심 기능</h2>
+    <div class="grid">
+      <div class="card"><h3>오늘의 특가</h3><p>3사 해외 특가 + 국내 기획전 통합 목록(상품 이미지), 지역·예산·출발월·테마 필터, 할인율·가격·출발 임박 정렬</p></div>
+      <div class="card"><h3>맞춤 추천 Top 10</h3><p>코사인 유사도 + 가점 규칙, 상품별 추천 사유 태그, 결과 엑셀 다운로드</p></div>
+      <div class="card"><h3>상품 상세 · 가격 추이</h3><p>30분 단위 가격 스냅샷 차트(Plotly), 국토교통부 국내선 항공편·최저 운임, 원 여행사 예약 연결</p></div>
+      <div class="card"><h3>관심 상품</h3><p>등록 시점 대비 가격 하락 배지로 재구매 타이밍 제공</p></div>
+      <div class="card"><h3>관리자 RPA 모니터링</h3><p>수집 성공률·파싱 실패율 KPI, 여행사별 상태, 실행 로그, 수동 실행, 일일 엑셀 리포트</p></div>
+      <div class="card"><h3>반응형 · 오프라인 대비</h3><p>PC·모바일 동일 경험, API 장애 시 스냅샷 데이터로 화면 유지</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2><em>TECH STACK</em>기술 스택</h2>
+    <h3>Backend</h3>
+    <div><span class="badge">Python 3.11</span><span class="badge">FastAPI</span><span class="badge">SQLAlchemy 2</span><span class="badge">Pydantic</span><span class="badge">JWT</span><span class="badge">APScheduler</span></div>
+    <h3>RPA · Data</h3>
+    <div><span class="badge">Playwright (Async)</span><span class="badge">BeautifulSoup4</span><span class="badge">pandas</span><span class="badge">scikit-learn</span><span class="badge">HTTP Collector</span></div>
+    <h3>Frontend</h3>
+    <div><span class="badge">HTML5 · CSS3</span><span class="badge">Vanilla JS</span><span class="badge">Bootstrap 5</span><span class="badge">Plotly.js</span></div>
+    <h3>Database · Infra</h3>
+    <div><span class="badge">TiDB Cloud (MySQL 8)</span><span class="badge">Docker</span><span class="badge">Render</span><span class="badge">Netlify</span><span class="badge">AWS EC2 + Caddy</span><span class="badge">GitHub Actions</span></div>
+  </div>
+</section>
+
+<section id="arch">
+  <div class="wrap">
+    <h2><em>ARCHITECTURE</em>시스템 구성 · 데이터베이스</h2>
+    <div class="imgbox"><img src="md/images/architecture.png" alt="시스템 아키텍처"></div>
+    <h3>ERD (10개 테이블)</h3>
+    <div class="imgbox"><img src="md/images/erd.png" alt="ERD"></div>
+    <h3>기술적 문제 해결</h3>
+    <ul>
+      <li><b>JS 렌더링 · 봇 차단</b> — requests 수집 0건 → Playwright 실제 Chrome 조건(UA·로케일·webdriver 제거·스크롤)으로 3사 live 수집</li>
+      <li><b>Render 512MB OOM·502</b> — 리소스 차단(page.route)·Context 즉시 해제·gc·MALLOC_ARENA_MAX, HTTP 수집기 엔진 추가</li>
+      <li><b>제각각인 가격·일정 표기</b> — 정규식 파서 + pandas 벡터 정규화, 표기 유형별 단위 테스트</li>
+      <li><b>중복 상품·가격 이력</b> — (여행사, 상품 코드, 출발일) 복합 키 upsert + 회차별 가격 스냅샷, 같은 상품 코드는 최신 행만 노출</li>
+      <li><b>국내 상품 출발일 미표기</b> — 수집일~+60일 '상시 출발' 처리, 매일 같은 행을 이어 써 가격 이력 유지</li>
+    </ul>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap center">
+    <h2><em>DEMO</em>발표 · 시연</h2>
+    <video controls preload="none" poster="md/images/thumbnail.png">
+      <source src="video/nomadpick_demo.mp4" type="video/mp4">
+    </video>
+    <p style="margin-top:12px">
+      <a class="btn" href="presentation/index.html" target="_blank" rel="noopener">발표 화면 (PPT 뷰어)</a>
+      <a class="btn" href="presentation/nomadpick.pptx" download>발표자료 PPTX</a>
+      <a class="btn" href="pdf/프로젝트_발표자료.pdf" target="_blank" rel="noopener">발표자료 PDF</a>
+    </p>
+    <div class="grid" style="margin-top:24px; text-align:left">
+      <div class="card"><h3>오늘의 특가</h3><p><img src="md/images/index.png" alt="메인 화면" style="width:100%;border-radius:8px"></p></div>
+      <div class="card"><h3>상품 상세 · 가격 추이</h3><p><img src="md/images/product.png" alt="상품 상세" style="width:100%;border-radius:8px"></p></div>
+      <div class="card"><h3>맞춤 추천</h3><p><img src="md/images/recommend.png" alt="맞춤 추천" style="width:100%;border-radius:8px"></p></div>
+      <div class="card"><h3>관리자 모니터링</h3><p><img src="md/images/admin.png" alt="관리자" style="width:100%;border-radius:8px"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <h2><em>RESOURCES</em>프로젝트 결과물</h2>
+    <table>
+      <tr><th>구분</th><th>자료</th><th>링크</th></tr>
+      <tr><td>서비스</td><td>실제 배포 (API + 프런트엔드)</td><td><a href="https://nomadpick.onrender.com" target="_blank" rel="noopener">nomadpick.onrender.com</a> · <a href="https://nomadpick.netlify.app" target="_blank" rel="noopener">Netlify</a></td></tr>
+      <tr><td>시연</td><td>발표 및 시연 영상</td><td><a href="video/nomadpick_demo.mp4">nomadpick_demo.mp4</a></td></tr>
+      <tr><td>발표</td><td>발표 자료</td><td><a href="presentation/nomadpick.pptx" download>PPTX</a> · <a href="pdf/프로젝트_발표자료.pdf" target="_blank" rel="noopener">PDF</a></td></tr>
+      <tr><td>문서</td><td>진행일지 · 산출물</td><td><a href="pdf/프로젝트_진행일지_1단계_기획분석.pdf" target="_blank" rel="noopener">진행일지 1</a> · <a href="pdf/프로젝트_진행일지_2단계_설계.pdf" target="_blank" rel="noopener">2</a> · <a href="pdf/프로젝트_진행일지_3단계_구현.pdf" target="_blank" rel="noopener">3</a> · <a href="pdf/프로젝트_진행일지_4단계_배포.pdf" target="_blank" rel="noopener">4</a> · <a href="pdf/산출물/01_기획분석_산출물.pdf" target="_blank" rel="noopener">산출물</a></td></tr>
+      <tr><td>소스</td><td>GitHub Repository</td><td><a href="https://github.com/fsclass-n/nomadpick" target="_blank" rel="noopener">fsclass-n/nomadpick</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Semi-Project · 심화_생성형 AI와 AWS 클라우드를 활용한 풀스택 &amp; 자동화 실무 개발 · 3조</div>
+</footer>
+</body>
+</html>
