@@ -60,6 +60,10 @@ async def validation_error(_: Request, exc: RequestValidationError):
     return JSONResponse({"code": "VALIDATION_ERROR", "message": f"{field}: {first.get('msg', '입력값 오류')}"}, status_code=422)
 
 
+# UptimeRobot 등 외부 감시 도구는 HEAD로 확인하는 경우가 많아 GET/HEAD를 모두 허용한다. /health·/healthz·/api/health는 같은 응답의 별칭
+@app.api_route("/healthz", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/api/health", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/health", methods=["GET", "HEAD"], include_in_schema=False)
 @app.get(f"{API_PREFIX}/health", tags=["상태"], summary="헬스 체크")
 def health():
     db_ok = True
