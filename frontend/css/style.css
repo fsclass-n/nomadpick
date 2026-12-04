@@ -427,3 +427,112 @@ body:not(.np-login-body):not(.np-signup-body) > main:not(.np-home) { margin-bott
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== 활용 가이드 (guide.html) ===== */
+.np-guide-hero { padding: 96px 0 74px; text-align: center; background:
+  radial-gradient(720px 320px at 18% 0%, rgb(8 127 112 / 9%), transparent 65%),
+  radial-gradient(640px 300px at 85% 18%, rgb(201 91 50 / 7%), transparent 60%), var(--np-bg); }
+.np-guide-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid rgb(8 127 112 / 25%); background: #fff; border-radius: 999px; color: var(--np-primary-dark); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+.np-guide-hero h1 { margin: 24px 0 18px; font-size: clamp(34px, 4.4vw, 56px); font-weight: 800; line-height: 1.3; letter-spacing: -2.2px; }
+.np-guide-hero h1 em { font-style: normal; color: var(--np-primary); position: relative; }
+.np-guide-hero h1 em::after { content: ""; position: absolute; height: 7px; left: 0; right: 0; bottom: -3px; border-radius: 50%; background: #edcfa6; z-index: -1; }
+.np-guide-lead { max-width: 640px; margin: 0 auto; color: var(--np-muted); font-size: 15px; line-height: 1.9; word-break: keep-all; }
+.np-guide-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.np-guide-cta .btn { display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; padding: 15px 26px; font-size: 14px; font-weight: 600; }
+.np-btn-ghost { border: 1px solid var(--np-line); background: #fff; color: var(--np-ink); }
+.np-btn-ghost:hover { border-color: var(--np-primary); color: var(--np-primary); transform: translateY(-2px); }
+.np-guide-cta .btn-primary:hover { transform: translateY(-2px); }
+.np-btn-light { background: #fff; color: var(--np-primary-dark); border: 1px solid #fff; }
+.np-btn-light:hover { background: rgb(255 255 255 / 85%); color: var(--np-primary-dark); }
+.np-guide-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 30px; }
+.np-guide-toc a { padding: 8px 17px; border: 1px solid var(--np-line); border-radius: 999px; background: #fff; color: #53675d; font-size: 12px; text-decoration: none; transition: border-color .2s, color .2s, transform .2s; }
+.np-guide-toc a:hover { border-color: var(--np-primary); color: var(--np-primary); transform: translateY(-2px); }
+.np-guide-body { padding-bottom: 30px; }
+.np-guide-section { scroll-margin-top: 90px; padding-bottom: 26px; }
+
+/* 빠른 시작 단계 */
+.np-step { display: flex; flex-direction: column; gap: 26px; padding: 30px 0; }
+.np-step + .np-step { border-top: 1px solid var(--np-line); }
+.np-step-shot { border: 1px solid var(--np-line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 12px 34px rgb(21 54 42 / 8%); }
+.np-step-shot img { display: block; width: 100%; }
+.np-step-title { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+.np-step-no { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--np-primary); color: #fff; font-family: var(--np-font-display); font-size: 19px; font-weight: 800; }
+.np-step-title h3 { font-size: 22px; margin: 0; }
+.np-step-text > p { color: #53675d; font-size: 14px; line-height: 1.85; }
+.np-step-text ul { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 9px; }
+.np-step-text li { display: flex; align-items: flex-start; gap: 9px; color: #53675d; font-size: 13px; line-height: 1.65; }
+.np-step-text li > i { flex: none; margin-top: 3px; color: var(--np-primary); }
+@media (min-width: 992px) {
+  .np-step { flex-direction: row; align-items: center; gap: 48px; padding: 38px 0; }
+  .np-step > * { width: 50%; }
+  .np-step-rev { flex-direction: row-reverse; }
+}
+
+/* 주요 기능 · 기술 하이라이트 카드 */
+.np-feature-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) { .np-feature-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .np-feature-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.np-feature { padding: 26px 24px; border: 1px solid var(--np-line); border-radius: 16px; background: #fff; transition: transform .25s, box-shadow .25s; }
+.np-feature:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgb(25 53 43 / 9%); }
+.np-feature-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: var(--np-mint); color: var(--np-primary); font-size: 19px; }
+.np-feature h3 { margin: 16px 0 9px; font-size: 17px; }
+.np-feature p { margin: 0; color: #53675d; font-size: 13px; line-height: 1.8; word-break: keep-all; }
+
+/* 작동 원리 파이프라인 (다크 카드) */
+.np-pipeline { padding: 44px 28px 38px; border-radius: 22px; background: linear-gradient(150deg, #0d3f37, #0a2f2a 70%); color: #fff; }
+.np-pipeline .np-section-head { padding: 0 0 30px; }
+.np-pipeline .np-section-head h2 em { color: #7ed9c3; }
+.np-pipeline .np-section-head h2 em::after { background: rgb(237 207 166 / 45%); }
+.np-pipeline .np-section-sub { color: rgb(255 255 255 / 65%); margin-bottom: 0; }
+.np-eyebrow-light { color: #7ed9c3; }
+.np-pipe-grid { list-style: none; display: grid; grid-template-columns: 1fr; gap: 12px; padding: 0; margin: 0; }
+@media (min-width: 576px) { .np-pipe-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .np-pipe-grid { grid-template-columns: repeat(5, 1fr); } }
+.np-pipe-grid li { position: relative; padding: 22px 16px 20px; border-radius: 15px; background: rgb(255 255 255 / 6%); text-align: center; }
+.np-pipe-no { position: absolute; top: 12px; left: 14px; font-family: var(--np-font-display); font-size: 11px; font-weight: 800; color: #ecc88f; }
+.np-pipe-icon { display: grid; place-items: center; width: 48px; height: 48px; margin: 6px auto 12px; border-radius: 13px; background: rgb(126 217 195 / 14%); color: #7ed9c3; font-size: 20px; }
+.np-pipe-grid b { display: block; font-size: 15px; margin-bottom: 6px; }
+.np-pipe-grid small { display: block; color: rgb(255 255 255 / 60%); font-size: 11px; line-height: 1.7; word-break: keep-all; }
+.np-pipe-note { margin: 26px auto 0; max-width: 620px; color: rgb(255 255 255 / 72%); font-size: 13px; line-height: 1.85; text-align: center; word-break: keep-all; }
+.np-pipe-note b { color: #7ed9c3; }
+
+/* GitHub 배너 */
+.np-github-banner { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 20px; padding: 26px 24px; border: 1px solid rgb(8 127 112 / 22%); border-radius: 16px; background: var(--np-mint); text-align: center; }
+@media (min-width: 768px) { .np-github-banner { flex-direction: row; text-align: left; gap: 20px; } }
+.np-github-icon { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 14px; background: var(--np-ink); color: #fff; font-size: 23px; }
+.np-github-text { flex: 1; }
+.np-github-text h3 { font-size: 17px; margin-bottom: 5px; }
+.np-github-text p { margin: 0; color: #53675d; font-size: 13px; }
+.np-github-banner .btn { display: inline-flex; align-items: center; gap: 8px; flex: none; border-radius: 999px; padding: 12px 20px; font-size: 13px; white-space: nowrap; }
+
+/* 안내 · FAQ */
+.np-notice { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; padding: 18px 20px; border: 1px solid #f0dcae; border-radius: 14px; background: #fdf6e7; color: #7a5b1d; font-size: 13px; line-height: 1.8; word-break: keep-all; }
+.np-notice > i { flex: none; margin-top: 3px; color: #c99a3a; }
+.np-faq-list { display: flex; flex-direction: column; gap: 10px; }
+.np-faq { border: 1px solid var(--np-line); border-radius: 14px; background: #fff; overflow: hidden; }
+.np-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 20px; cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; }
+.np-faq summary::-webkit-details-marker { display: none; }
+.np-faq summary:hover { color: var(--np-primary); }
+.np-faq-q { display: flex; align-items: center; gap: 10px; }
+.np-faq-q > i { flex: none; color: var(--np-primary); }
+.np-faq-arrow { flex: none; color: #a4b3aa; font-size: 12px; transition: transform .25s; }
+.np-faq[open] .np-faq-arrow { transform: rotate(180deg); }
+.np-faq p { margin: 0; padding: 15px 20px 18px; border-top: 1px solid #edf1ec; color: #53675d; font-size: 13px; line-height: 1.85; word-break: keep-all; }
+
+/* 마무리 CTA */
+.np-guide-final { margin: 44px 0 60px; padding: 52px 26px; border-radius: 22px; background: linear-gradient(150deg, var(--np-primary) 0%, var(--np-primary-dark) 100%); color: #fff; text-align: center; }
+.np-guide-final > i { font-size: 30px; color: #a5e3d2; }
+.np-guide-final h2 { margin: 16px 0 12px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -1px; }
+.np-guide-final > p { max-width: 480px; margin: 0 auto; color: rgb(255 255 255 / 82%); font-size: 14px; line-height: 1.85; word-break: keep-all; }
+
+@media (max-width: 575.98px) {
+  .np-guide-hero { padding: 62px 0 52px; }
+  .np-guide-hero h1 { letter-spacing: -1.5px; }
+  .np-guide-lead { font-size: 13px; }
+  .np-guide-cta .btn { flex: 1 1 100%; justify-content: center; padding: 14px 18px; font-size: 13px; }
+  .np-guide-toc a { font-size: 11px; padding: 7px 13px; }
+  .np-step-title h3 { font-size: 18px; }
+  .np-pipeline { padding: 32px 18px 28px; border-radius: 16px; }
+  .np-github-banner .btn { width: 100%; justify-content: center; }
+  .np-guide-final { padding: 38px 20px; margin-bottom: 44px; }
+}

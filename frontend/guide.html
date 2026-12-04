@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>활용 가이드 | NomadPick</title>
+  <meta name="description" content="NomadPick 활용 가이드 — 체험 계정 로그인부터 맞춤 추천·가격 추이까지 3분 빠른 시작">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="np-guide">
+  <!-- 히어로 -->
+  <section class="np-guide-hero">
+    <div class="container">
+      <span class="np-hero-kicker np-guide-kicker"><i class="fa-solid fa-compass" aria-hidden="true"></i>활용 가이드</span>
+      <h1>처음이어도,<br><em>3분이면 충분합니다</em></h1>
+      <p class="np-guide-lead">NomadPick은 하나투어 · 모두투어 · 노랑풍선의 특가를 로봇(RPA)이 30분마다 수집해<br class="d-none d-md-inline">
+        내 여행 취향에 맞게 골라 주는 서비스입니다. 회원가입 없이 체험 계정으로 모든 기능을 사용해 볼 수 있습니다.</p>
+      <div class="np-guide-cta">
+        <a href="login.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt" aria-hidden="true"></i>지금 바로 체험하기</a>
+        <a href="#quickstart" class="btn np-btn-ghost btn-lg">빠른 시작 보기<i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+      </div>
+      <nav class="np-guide-toc" aria-label="가이드 목차">
+        <a href="#quickstart">빠른 시작</a>
+        <a href="#features">주요 기능</a>
+        <a href="#how-it-works">작동 원리</a>
+        <a href="#engineering">기술 하이라이트</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container np-guide-body">
+    <!-- 3분 빠른 시작 -->
+    <section id="quickstart" class="np-guide-section">
+      <div class="np-section-head">
+        <span class="np-eyebrow">QUICK START</span>
+        <h2>3분 <em>빠른 시작</em></h2>
+        <p class="np-section-sub">로그인부터 맞춤 추천까지, 네 단계면 끝납니다</p>
+      </div>
+
+      <div class="np-step">
+        <div class="np-step-shot"><img src="img/guide/step-login.webp" alt="로그인 화면 — 테스트 계정으로 바로 체험 패널" loading="lazy"></div>
+        <div class="np-step-text">
+          <div class="np-step-title"><span class="np-step-no">1</span><h3>체험 계정으로 로그인</h3></div>
+          <p>회원가입 없이 바로 체험할 수 있습니다. 로그인 페이지의 <b>테스트 계정으로 바로 체험</b> 패널에서 [일반]을 누르면 바로 로그인됩니다.</p>
+          <ul>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>[일반] · [관리자] 체험 버튼 — 클릭 한 번으로 로그인</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Google · Naver · Kakao 소셜 로그인도 지원</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>직접 회원가입하면 나만의 관심 상품·취향이 저장됩니다</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="np-step np-step-rev">
+        <div class="np-step-shot"><img src="img/guide/step-deals.webp" alt="오늘의 특가 화면 — 검색과 필터, 상품 카드" loading="lazy"></div>
+        <div class="np-step-text">
+          <div class="np-step-title"><span class="np-step-no">2</span><h3>오늘의 특가 둘러보기</h3></div>
+          <p>메인 화면에서 3개 여행사의 특가를 한눈에 비교합니다. 로그인하지 않아도 볼 수 있습니다. 도시나 상품명으로 검색하고, 지역 · 예산 · 출발월 · 여행사 · 테마 필터로 좁혀 보세요.</p>
+          <ul>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>할인율순 · 낮은 가격순 · 출발 임박순 정렬</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>인기 여행지 태그(다낭 · 오사카 · 방콕…)로 빠른 검색</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>카드의 하트를 누르면 관심 상품으로 저장</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="np-step">
+        <div class="np-step-shot"><img src="img/guide/step-recommend.webp" alt="맞춤 추천 화면 — 나를 위한 추천 Top 10" loading="lazy"></div>
+        <div class="np-step-text">
+          <div class="np-step-title"><span class="np-step-no">3</span><h3>취향을 알려주면, 맞춤 추천</h3></div>
+          <p><b>선호 설정</b>에서 여행 지역 · 1인 예산 · 출발 희망월 · 여행 기간 · 테마 · 동행 유형을 고르면, <b>맞춤 추천</b>이 나를 위한 Top 10을 점수와 함께 보여 줍니다. 각 상품마다 왜 추천했는지 이유도 함께 표시됩니다.</p>
+          <ul>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>취향 유사도 × 60 + 할인율 + 출발월 + 예산 적합도로 점수 계산</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>선호를 바꾸면 저장 즉시 추천에 반영</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>추천 결과를 엑셀(.xlsx)로 다운로드 가능</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="np-step np-step-rev">
+        <div class="np-step-shot"><img src="img/guide/step-product.webp" alt="상품 상세 화면 — 가격 추이 차트와 항공편 정보" loading="lazy"></div>
+        <div class="np-step-text">
+          <div class="np-step-title"><span class="np-step-no">4</span><h3>가격 추이 확인하고 관심 등록</h3></div>
+          <p>상품을 누르면 상세 화면에서 <b>최근 30일 가격 추이</b>를 그래프로 볼 수 있습니다. 지금이 싼 시점인지 확인하고 하트를 눌러 두면, 마이페이지에서 가격이 내려갔을 때 <b>가격 하락 배지</b>로 알려 줍니다.</p>
+          <ul>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>RPA 수집가 기준 30일 가격 추이 차트</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>국내 여행지는 국토교통부 운항정보(요일별 항공편) 표시</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>실제 예약 · 결제는 여행사 사이트로 연결</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주요 기능 -->
+    <section id="features" class="np-guide-section">
+      <div class="np-section-head">
+        <span class="np-eyebrow">FEATURES</span>
+        <h2>주요 <em>기능</em></h2>
+        <p class="np-section-sub">특가 비교부터 가격 추적까지, 여행 준비에 필요한 기능을 모았습니다</p>
+      </div>
+      <div class="np-feature-grid">
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+          <h3>3사 특가 한눈에 비교</h3><p>하나투어 · 모두투어 · 노랑풍선의 특가를 한 화면에서 비교합니다. 여행사마다 따로 검색할 필요가 없습니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+          <h3>맞춤 추천 Top 10</h3><p>내 취향과 비슷한 상품일수록 높은 점수를 받습니다. 추천 이유를 함께 보여 주므로 결과를 신뢰할 수 있습니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+          <h3>관심 상품 가격 추적</h3><p>하트로 저장해 두면 등록 시점 가격을 기억합니다. 가격이 내려가면 마이페이지에 하락 배지가 표시됩니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+          <h3>30일 가격 추이</h3><p>매일 쌓이는 수집 가격으로 추이 그래프를 그립니다. 지금이 살 시점인지 데이터로 판단할 수 있습니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-plane" aria-hidden="true"></i></span>
+          <h3>국내선 운항정보</h3><p>제주 등 국내 상품에는 국토교통부(TAGO) 공공데이터 기준 요일별 항공편 운항 정보를 함께 보여 줍니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-file-excel" aria-hidden="true"></i></span>
+          <h3>엑셀 다운로드</h3><p>맞춤 추천 결과를 엑셀 파일로 저장할 수 있습니다. 가족 · 친구와 여행 후보를 공유할 때 편리합니다.</p></div>
+      </div>
+    </section>
+
+    <!-- 작동 원리 -->
+    <section id="how-it-works" class="np-guide-section">
+      <div class="np-pipeline">
+        <div class="np-section-head">
+          <span class="np-eyebrow np-eyebrow-light">HOW IT WORKS</span>
+          <h2>화면 뒤에서는 <em>이렇게</em> 움직입니다</h2>
+          <p class="np-section-sub">여행사 특가가 내 추천으로 바뀌기까지, 다섯 단계 파이프라인</p>
+        </div>
+        <ol class="np-pipe-grid">
+          <li><span class="np-pipe-no">01</span><span class="np-pipe-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+            <b>RPA 수집</b><small>30분마다 3개 여행사<br>특가 페이지 탐색</small></li>
+          <li><span class="np-pipe-no">02</span><span class="np-pipe-icon"><i class="fa-solid fa-filter" aria-hidden="true"></i></span>
+            <b>정제 · 표준화</b><small>가격 · 할인율 · 출발일을<br>같은 형식으로 정리</small></li>
+          <li><span class="np-pipe-no">03</span><span class="np-pipe-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+            <b>누적 보관</b><small>72시간 노출 유지<br>출발 기간 지나면 정리</small></li>
+          <li><span class="np-pipe-no">04</span><span class="np-pipe-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
+            <b>추천 점수</b><small>취향 유사도 × 60<br>+ 할인율 · 출발월 · 예산</small></li>
+          <li><span class="np-pipe-no">05</span><span class="np-pipe-icon"><i class="fa-solid fa-display" aria-hidden="true"></i></span>
+            <b>화면 표시</b><small>특가 비교 · 맞춤 추천<br>가격 추이 · 관심 상품</small></li>
+        </ol>
+        <p class="np-pipe-note">수집은 <b>robots.txt를 준수</b>하며 요청 간격을 두고 천천히 진행합니다.
+          카드의 <b>“N시간 전 확인”</b> 표시는 그 가격을 마지막으로 확인한 시각입니다.</p>
+      </div>
+    </section>
+
+    <!-- 기술 하이라이트 -->
+    <section id="engineering" class="np-guide-section">
+      <div class="np-section-head">
+        <span class="np-eyebrow">ENGINEERING</span>
+        <h2>기술 <em>하이라이트</em></h2>
+        <p class="np-section-sub">프로토타입이 아니라, 실제 배포 파이프라인 위에서 24시간 동작합니다</p>
+      </div>
+      <div class="np-feature-grid">
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+          <h3>이중 수집 엔진</h3><p>Render는 가벼운 HTTP 엔진으로, EC2는 실제 브라우저(Playwright)로 수집합니다. 한쪽이 멈추면 다른 쪽이 30분 안에 이어받는 예비 구조입니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+          <h3>코사인 유사도 추천</h3><p>취향 벡터와 상품 벡터의 코사인 유사도에 할인율 · 출발월 · 예산 적합도를 더해 점수를 매깁니다. 같은 입력에는 항상 같은 결과가 나오는 규칙 기반 계산입니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+          <h3>스케줄링과 보관 규칙</h3><p>APScheduler가 30분 주기로 수집하고, 실패하면 간격을 두고 다시 시도합니다. 수집에서 빠진 상품도 72시간은 유지해 목록이 갑자기 비지 않습니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+          <h3>TiDB 클라우드</h3><p>분산 MySQL(TiDB Cloud)에 상품 · 가격 이력 · 회원 · 관심 상품을 저장합니다. 가격 추이 그래프는 이 이력 데이터로 그립니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span>
+          <h3>CI/CD 자동 배포</h3><p>GitHub에 푸시하면 테스트가 실행되고, 통과하면 Netlify(프런트) · Render(API) · EC2(수집 서버)에 자동 배포됩니다.</p></div>
+        <div class="np-feature"><span class="np-feature-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+          <h3>보안 설계</h3><p>비밀번호는 상용 수준 규칙(8~20자, 영문·숫자·특수문자)과 해시 저장, 소셜 로그인 OAuth, 관리자 · 일반 권한 분리를 적용했습니다.</p></div>
+      </div>
+      <div class="np-github-banner">
+        <span class="np-github-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+        <div class="np-github-text">
+          <h3>전체 소스 코드가 공개되어 있습니다</h3>
+          <p>수집기 · 추천 엔진 · API · 프런트엔드와 설계 문서, 배포 파이프라인까지 모두 확인할 수 있습니다.</p>
+        </div>
+        <a href="https://github.com/fsclass-n/nomadpick" target="_blank" rel="noopener" class="btn btn-primary">GitHub 저장소<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="np-guide-section">
+      <div class="np-section-head">
+        <span class="np-eyebrow">FAQ</span>
+        <h2>자주 묻는 <em>질문</em></h2>
+      </div>
+      <div class="np-notice">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <div><b>시연 서버 이용 안내</b> — 무료 인스턴스에서 동작해, 접속이 없으면 서버가 잠들었다가 첫 접속 시 깨어나는 데 최대 1분이 걸릴 수 있습니다.
+          잠시만 기다리면 정상적으로 표시되며, 그동안에는 오프라인 데모 데이터가 먼저 보일 수 있습니다.</div>
+      </div>
+      <div class="np-faq-list">
+        <details class="np-faq" open>
+          <summary><span class="np-faq-q"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>회원가입 없이 써볼 수 있나요?</span><i class="fa-solid fa-chevron-down np-faq-arrow" aria-hidden="true"></i></summary>
+          <p>네. 로그인 페이지의 [일반] 체험 버튼 한 번이면 모든 기능을 바로 사용할 수 있습니다. 다만 체험 계정은 다른 사람도 함께 쓰는 공용 계정이라, 관심 상품이나 취향을 계속 관리하려면 직접 회원가입하는 것이 좋습니다.</p>
+        </details>
+        <details class="np-faq">
+          <summary><span class="np-faq-q"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>가격과 좌석은 실시간인가요?</span><i class="fa-solid fa-chevron-down np-faq-arrow" aria-hidden="true"></i></summary>
+          <p>30분마다 여행사 특가 페이지를 수집한 값입니다. 여행사 기획전에서 빠진 상품도 72시간 동안은 보여 주므로, 카드의 “N시간 전 확인” 표시를 참고해 주세요. 실제 가격 · 잔여석 · 예약은 각 여행사 사이트에서 최종 확인해야 합니다.</p>
+        </details>
+        <details class="np-faq">
+          <summary><span class="np-faq-q"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>특가 상품 수가 날마다 다른 이유는요?</span><i class="fa-solid fa-chevron-down np-faq-arrow" aria-hidden="true"></i></summary>
+          <p>여행사가 특가 기획전을 열고 내리면서 수집되는 상품 수가 함께 변합니다. NomadPick은 수집된 상품을 72시간 동안 누적해 보여 주고, 출발 기간이 지난 상품은 바로 정리합니다.</p>
+        </details>
+        <details class="np-faq">
+          <summary><span class="np-faq-q"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>맞춤 추천 점수는 어떻게 계산하나요?</span><i class="fa-solid fa-chevron-down np-faq-arrow" aria-hidden="true"></i></summary>
+          <p>선호 설정(지역 · 예산 · 출발월 · 기간 · 테마 · 동행)과 상품의 속성을 벡터로 만들어 코사인 유사도를 구하고, × 60점에 할인율 · 출발월 일치 · 예산 적합도를 더합니다. 각 상품의 추천 이유가 화면에 함께 표시되므로 계산 근거를 직접 확인할 수 있습니다.</p>
+        </details>
+        <details class="np-faq">
+          <summary><span class="np-faq-q"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>항공편 정보가 안 보이는 상품도 있나요?</span><i class="fa-solid fa-chevron-down np-faq-arrow" aria-hidden="true"></i></summary>
+          <p>항공편 정보는 국토교통부의 국내선 운항 데이터라서 제주 등 국내 여행지 상품에만 표시됩니다. 해외 상품은 여행사 패키지에 포함된 항공편을 이용하므로 별도로 보여 주지 않습니다.</p>
+        </details>
+        <details class="np-faq">
+          <summary><span class="np-faq-q"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>이 프로젝트의 코드를 볼 수 있나요?</span><i class="fa-solid fa-chevron-down np-faq-arrow" aria-hidden="true"></i></summary>
+          <p>GitHub에 전체 소스가 공개되어 있습니다. RPA 수집기, 추천 엔진, API 서버, 프런트엔드와 설계 · 구현 문서, 배포 파이프라인까지 모두 포함되어 있습니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 마무리 CTA -->
+    <section class="np-guide-final">
+      <i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+      <h2>이제 직접 둘러볼 차례입니다</h2>
+      <p>체험 계정으로 로그인하고 내 취향을 알려 주세요. 3분이면 나를 위한 특가 Top 10을 확인할 수 있습니다.</p>
+      <div class="np-guide-cta">
+        <a href="login.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-bolt" aria-hidden="true"></i>체험 시작하기</a>
+        <a href="index.html" class="btn np-btn-light btn-lg">오늘의 특가 바로 가기</a>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/guide.js"></script>
+</body>
+</html>

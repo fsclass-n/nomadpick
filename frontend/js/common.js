@@ -95,6 +95,7 @@ NP.renderLayout = (active) => {
             ${link("index.html", "오늘의 특가", "index", "fa-bolt")}
             ${link("recommend.html", "맞춤 추천", "recommend", "fa-wand-magic-sparkles")}
             ${link("mypage.html", "마이페이지", "mypage", "fa-heart")}
+            ${link("guide.html", "활용 가이드", "guide", "fa-circle-question")}
             ${user && user.role === "ADMIN" ? link("admin.html", "수집 모니터링", "admin", "fa-chart-line") : ""}
           </ul>
           <ul class="navbar-nav align-items-lg-center">${right}</ul>
@@ -121,7 +122,7 @@ NP.renderLayout = (active) => {
             </div>
           </div>
           <div class="np-footer-col"><h6>서비스</h6>
-            <a href="index.html">오늘의 특가</a><a href="recommend.html">맞춤 추천</a><a href="preferences.html">선호 설정</a><a href="mypage.html">마이페이지</a></div>
+            <a href="index.html">오늘의 특가</a><a href="recommend.html">맞춤 추천</a><a href="preferences.html">선호 설정</a><a href="mypage.html">마이페이지</a><a href="guide.html">활용 가이드</a></div>
           <div class="np-footer-col"><h6>제휴 여행사</h6>
             <a href="https://www.hanatour.com/" target="_blank" rel="noopener">하나투어</a><a href="https://www.modetour.com/" target="_blank" rel="noopener">모두투어</a>
             <a href="https://www.ybtour.co.kr/" target="_blank" rel="noopener">노랑풍선</a></div>
@@ -194,6 +195,7 @@ NP.drawerHtml = (active, user) => {
     ["index.html", "index", "fa-bolt", "오늘의 특가", "3개 여행사 특가를 한눈에"],
     ["recommend.html", "recommend", "fa-wand-magic-sparkles", "맞춤 추천", "내 취향 Top 10 + 추천 이유"],
     ["mypage.html", "mypage", "fa-heart", "마이페이지", "관심 상품 · 가격 하락 알림"],
+    ["guide.html", "guide", "fa-circle-question", "활용 가이드", "3분 빠른 시작 · FAQ"],
     ...(user && user.role === "ADMIN" ? [["admin.html", "admin", "fa-chart-line", "수집 모니터링", "RPA 수집 현황 · 리포트"]] : []),
   ];
   const menu = items.map(([href, key, icon, label, desc], i) => `
